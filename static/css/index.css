@@ -38,6 +38,266 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.video-content {
+  width: 1200px;
+  padding: 25px 50px;
+  margin: 25px auto;
+  background-color: white;
+  box-shadow: 0px 0px 10px #999;
+  border-radius: 15px;
+  font-family: "Google Sans";
+}
+
+
+/* 模型名称样式 */
+.model-name {
+  font-size: 14px; /* 调整字体大小 */
+  font-weight: bold; /* 加粗文字 */
+  text-align: center; /* 居中显示 */
+  margin-bottom: 1px; /* 与视频之间的间距 */
+  color: #555; /* 设置文字颜色 */
+}
+
+.row {
+  display: flex;
+  flex-wrap: nowrap; /* 不换行 */
+  justify-content: space-between; /* 子元素之间均匀分布 */
+  align-items: center; /* 垂直居中对齐 */
+  gap: 1px; /* 每个视频之间的间距 */
+  width: 100%; /* 行宽度占满父容器 */
+}
+
+/* 文本列样式 */
+.text-column {
+  flex: 0 0 10%; /* 每个文字列占据 15% 的宽度 */
+  text-align: left; /* 文字左对齐 */
+  padding: 1px;
+}
+
+/* 文本样式 */
+.text-prompt {
+  font-size: 15px; /* 调整文字大小 */
+  font-weight: bold;
+  color: #333;
+  margin: 34px 0 0 0; /* 增加顶部外边距，向下移动文本 */
+  word-wrap: break-word; /* 如果文字过长，自动换行 */
+}
+
+/* 视频列样式 */
+.video-column {
+  flex: 0 0 30%; /* 每个视频列占据 20% 的宽度 */
+  text-align: center;
+  padding: -10px;
+}
+
+/* 视频样式 */
+.video-column video {
+  width: 100%; /* 视频宽度占满父容器 */
+  max-width:500px; /* 限制视频最大宽度 */
+  height: auto; /* 自动调整高度以保持比例 */
+  border-radius: 10px; /* 视频边角圆润 */
+  box-shadow: 0px 0px 10px #999; /* 添加阴影效果 */
+}
+
+/* 视频列样式 */
+.video2-column {
+  flex: 0 0 40%; /* 每个视频列占据 20% 的宽度 */
+  text-align: center;
+  padding: -10px;
+}
+
+/* 视频样式 */
+.video2-column video {
+  width: 100%; /* 视频宽度占满父容器 */
+  max-width:500px; /* 限制视频最大宽度 */
+  height: auto; /* 自动调整高度以保持比例 */
+  border-radius: 10px; /* 视频边角圆润 */
+  box-shadow: 0px 0px 10px #999; /* 添加阴影效果 */
+}
+
+
+
+.comparison-carousel {
+  overflow: hidden;
+  padding: 0px 0; /* Add some vertical padding */
+}
+
+.comparison-carousel .item {
+  margin: 0 10px; /* Add horizontal margin between slides */
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  padding: 0%; /* Internal padding */
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.comparison-carousel .columns {
+    margin: 0 !important; /* Reset columns margin inside item */
+}
+
+/* Add padding to columns inside comparison-carousel to create gaps between videos */
+.comparison-carousel .column {
+    padding: 5px;
+}
+
+.video-compare-container {
+    position: relative;
+    width: 100%;
+    padding-top: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 1px solid #bbb; /* Added border */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Added shadow */
+}
+
+.video-comparison-section {
+    margin-top: 1rem !important; /* 增加 80px 左右的空白 */
+    padding-top: 1rem;
+    border-top: 1px transparent; /* 维持 margin 不塌陷 */
+}
+
+.video-compare-container video {
+    /* 3. 修改定位方式，让视频撑开容器 */
+    position: relative; 
+    width: 100%;
+    height: auto; 
+    
+    /* 4. 关键：使用 contain 确保视频完整显示，不缩放变形 */
+    object-fit: contain; 
+    
+    display: block; /* 消除底部间隙 */
+}
+
+/* 1. 容器卡片化 */
+.comparison-card {
+  background: var(--background-primary);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+/* 2. 精致的表头 */
+.comparison-header {
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0;
+}
+
+.comparison-header .column {
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* 突出显示自己的模型标题 */
+.comparison-header .column.is-highlight {
+  color: var(--primary-color);
+  position: relative;
+}
+
+.comparison-header .column.is-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+/* 3. 视频样式 */
+.video-item {
+  width: 100%;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  background: #000;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* 突出显示自己的视频 */
+.video-item.is-ours {
+  outline: 3px solid var(--primary-color);
+  outline-offset: -3px; /* 内部描边更精致 */
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+.video-item:hover {
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+/* 4. Prompt 装饰 */
+.prompt-box {
+  margin-top: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--background-accent);
+  border-radius: var(--border-radius);
+  position: relative;
+  text-align: center;
+}
+
+.prompt-box p {
+  font-family: 'Inter', sans-serif;
+  font-style: italic;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.prompt-box::before {
+  content: 'Prompt';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* 针对卡片内容容器，大幅减小顶部内边距 */
+.comparison-card > .p-5, 
+.comparison-card > div[class*="p-"] {
+    padding-top: 0rem !important; /* 核心：把顶部的 1.5rem 挤压掉 */
+}
+
+.is-max-desktop {
+    max-width: 1180px !important; /* 你可以根据喜好调整这个数值，建议在 1000px-1200px 之间 */
+    width: 95%;
+    margin: 0 auto;
+}
+
+/* Abstract 卡片美化 */
+.abstract-card {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* 柔和的阴影 */
+    border: 1px solid #f1f5f9;
+    box-shadow: 0px 0px 10px #999;
+}
+
+.abstract-content {
+    line-height: 1.85;
+    font-size: 1.1rem;
+    color: #334155;
+}
+
+.is-spacer-vertical {
+    height: 2rem; /* 你可以根据需要调整，3rem-5rem 比较合适 */
+    background: transparent; /* 确保它是透明的，露出底色 */
+}
 
 /* Modern Button Styles */
 .button {
@@ -100,7 +360,7 @@ body {
 }
 
 .hero-body {
-  padding: 4rem 1.5rem;
+  padding: 1rem 1.5rem;
 }
 
 .teaser .hero-body {
@@ -313,21 +573,15 @@ body {
   font-family: 'Inter', sans-serif !important;
   font-weight: 700 !important;
   color: var(--text-primary);
-  margin-bottom: 2rem !important;
+  margin-bottom: 0.5rem !important;
   position: relative;
   padding-bottom: 1rem;
 }
 
-.title.is-3::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  background: var(--gradient-accent);
-  border-radius: 2px;
+/* 缩小标题区域整体底部的间距 */
+.has-text-centered.mb-6 {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important; /* 将默认的 3rem 强制降至 1rem */
 }
 
 /* Content Improvements */
